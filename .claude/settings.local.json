@@ -1,0 +1,66 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__plugin_context7_context7__query-docs",
+      "Bash(npx tsc:*)",
+      "Bash(yarn test:*)",
+      "Bash(xargs cat)",
+      "Bash(git log *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git show *)",
+      "Bash(git blame *)",
+      "Bash(git branch *)",
+      "Bash(git remote *)",
+      "Bash(git tag *)",
+      "Bash(git stash list*)",
+      "Bash(git describe *)",
+      "Bash(git rev-parse *)",
+      "Bash(git ls-files *)",
+      "Bash(git shortlog *)",
+      "Bash(git reflog *)",
+      "Bash(git cat-file *)",
+      "Bash(git ls-remote *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr status *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue view *)",
+      "Bash(gh repo view *)",
+      "Bash(gh repo list *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh release list *)",
+      "Bash(gh release view *)",
+      "Bash(gh workflow list *)",
+      "Bash(gh workflow view *)",
+      "Bash(gh search *)",
+      "Bash(acli jira get *)",
+      "Bash(acli jira list *)",
+      "Bash(acli jira comment list *)",
+      "Bash(acli jira workitem view *)",
+      "Bash(acli jira workitem comment list *)",
+      "Bash(npm show *)",
+      "Bash(yarn build *)",
+      "Bash(yarn lint *)",
+      "Bash(grep -v \"^$\")",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:sts.us-east-1.amazonaws.com)",
+      "WebFetch(domain:logs.us-east-1.amazonaws.com)"
+    ]
+  },
+  "sandbox": {
+    "autoAllowBashIfSandboxed": true,
+    "enabled": true,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "allowWrite": [
+        "/tmp",
+        "packages/config/.turbo"
+      ]
+    }
+  }
+}
