@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fast gate on every commit. `-D clippy::all` (not `-D warnings`) so the warn-tier
+# lints in Cargo.toml stay a ratchet. Ref: docs/features/quality-gates.md.
+set -e
+cargo fmt --check
+cargo clippy --all-targets -- -D clippy::all

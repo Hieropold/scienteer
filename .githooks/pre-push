@@ -1,0 +1,12 @@
+#!/bin/sh
+# Slower gate before push. Coverage is report-only until the first tests exist
+# (no floor yet). Audit is advisory locally; CI enforces it.
+# Ref: docs/features/quality-gates.md.
+set -e
+if cargo llvm-cov --version >/dev/null 2>&1; then
+  cargo llvm-cov --summary-only
+else
+  echo "note: cargo-llvm-cov not installed; running plain tests"
+  cargo test
+fi
+cargo audit || echo "warning: cargo audit failed or not installed; CI will enforce it"

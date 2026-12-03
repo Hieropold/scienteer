@@ -1,6 +1,6 @@
-use bevy::prelude::*;
-use crate::constants::{WINDOW_WIDTH, ENEMY_SIZE, ENEMY_SPEED, WAVE_AMPLITUDE, WAVE_FREQUENCY};
+use crate::constants::{ENEMY_SIZE, ENEMY_SPEED, WAVE_AMPLITUDE, WAVE_FREQUENCY, WINDOW_WIDTH};
 use crate::movement::Velocity;
+use bevy::prelude::*;
 
 /// Simple enemy that moves horizontally in a wave pattern.
 #[derive(Component)]
@@ -30,10 +30,7 @@ pub fn spawn_enemy(commands: &mut Commands, asset_server: &Res<AssetServer>) {
     ));
 }
 
-pub fn enemy_movement(
-    time: Res<Time>,
-    mut query: Query<(&mut Transform, &mut Enemy)>,
-) {
+pub fn enemy_movement(time: Res<Time>, mut query: Query<(&mut Transform, &mut Enemy)>) {
     for (mut transform, mut enemy) in query.iter_mut() {
         enemy.time += time.delta_seconds();
 

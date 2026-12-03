@@ -108,9 +108,18 @@ Tune gameplay values in `src/constants.rs` rather than inlining magic numbers in
 
 ## Enforcement
 
-No automated quality gates exist yet (no git hooks, CI workflow, `[lints]` table, pinned
-toolchain, or tests). Use the `audit-lint-gates` skill to set them up; document the result in
-`docs/features/quality-gates.md` and summarize it here.
+Gates are described in `docs/features/quality-gates.md`. The lint policy is in `Cargo.toml`
+`[lints]`, and the toolchain is pinned in `rust-toolchain.toml`. Do not restate lint rules here.
+
+- **pre-commit** (`.githooks/`): fmt and clippy. **pre-push**: tests/coverage (report-only,
+  no floor until tests exist) and an advisory `cargo audit`.
+- **Claude Code Stop hook** (`.claude/settings.json` → `.agent-hooks/rust-lint.sh`): fmt and
+  clippy at the end of each turn. It has a loop guard, so it blocks only once per turn.
+- **CI** (`.github/workflows/ci.yml`): every gate, and `cargo audit` blocks.
+- One-time activation (the user runs this, because agents do not edit git config):
+  `git config core.hooksPath .githooks`
+- Next ratchet: when tests exist, add `--fail-under-lines` to pre-push and CI with the
+  same value. After the warn-tier backlog is cleared, promote those lints to deny.
 
 ---
 

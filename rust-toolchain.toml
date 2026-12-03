@@ -1,0 +1,5 @@
+# Exact pin so fmt/clippy output is identical locally, in hooks, and in CI.
+# Ref: docs/features/quality-gates.md.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]

@@ -12,10 +12,7 @@ pub fn spawn_background(commands: &mut Commands, asset_server: &Res<AssetServer>
             texture: asset_server.load("levels/lab.png"),
             transform: Transform::from_xyz(0.0, 0.0, -1.0),
             sprite: Sprite {
-                custom_size: Some(Vec2::new(
-                    VIRTUAL_WIDTH as f32,
-                    VIRTUAL_HEIGHT as f32,
-                )),
+                custom_size: Some(Vec2::new(VIRTUAL_WIDTH as f32, VIRTUAL_HEIGHT as f32)),
                 ..default()
             },
             ..default()

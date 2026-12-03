@@ -1,19 +1,22 @@
+// Tests may panic freely; the panic-path lints in Cargo.toml target game code only.
+#![cfg_attr(test, allow(clippy::unwrap_used, clippy::expect_used, clippy::panic))]
+
 use bevy::prelude::*;
 use bevy_pixel_camera::{PixelCameraPlugin, PixelZoom};
 
+mod background;
 mod constants;
+mod enemy;
 mod movement;
 mod player;
 mod projectile;
-mod enemy;
-mod background;
 
+use background::spawn_background;
 use constants::*;
+use enemy::{enemy_movement, spawn_enemy};
 use movement::apply_velocity;
 use player::{apply_gravity, player_movement, shoot_chemical, spawn_player};
 use projectile::{cleanup_projectiles, rotate_projectiles};
-use enemy::{enemy_movement, spawn_enemy};
-use background::spawn_background;
 
 fn main() {
     App::new()

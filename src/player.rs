@@ -1,16 +1,10 @@
-use bevy::prelude::*;
 use crate::constants::{
-    PLAYER_SPEED,
-    JUMP_FORCE,
-    GRAVITY,
-    SPRITE_SIZE,
-    CHEMICAL_PROJECTILE_SPEED,
-    CHEMICAL_PROJECTILE_SIZE,
-    CHEMICAL_PROJECTILE_COOLDOWN,
-    GROUND_LEVEL,
+    CHEMICAL_PROJECTILE_COOLDOWN, CHEMICAL_PROJECTILE_SIZE, CHEMICAL_PROJECTILE_SPEED, GRAVITY,
+    GROUND_LEVEL, JUMP_FORCE, PLAYER_SPEED, SPRITE_SIZE,
 };
 use crate::movement::Velocity;
 use crate::projectile::ChemicalProjectile;
+use bevy::prelude::*;
 
 /// Marker component for the player character.
 #[derive(Component)]
@@ -58,7 +52,9 @@ pub fn player_movement(
         sprite.flip_x = false;
     }
 
-    if (keyboard.just_pressed(KeyCode::Space) || keyboard.just_pressed(KeyCode::Up)) && !player.is_jumping {
+    if (keyboard.just_pressed(KeyCode::Space) || keyboard.just_pressed(KeyCode::Up))
+        && !player.is_jumping
+    {
         velocity.speed.y = JUMP_FORCE;
         player.is_jumping = true;
     }
@@ -66,10 +62,7 @@ pub fn player_movement(
     velocity.speed.x = direction * PLAYER_SPEED;
 }
 
-pub fn apply_gravity(
-    mut query: Query<(&mut Velocity, &mut Player, &Transform)>,
-    time: Res<Time>,
-) {
+pub fn apply_gravity(mut query: Query<(&mut Velocity, &mut Player, &Transform)>, time: Res<Time>) {
     let (mut velocity, mut player, transform) = query.single_mut();
 
     velocity.speed.y += GRAVITY * time.delta_seconds();
@@ -98,7 +91,10 @@ pub fn shoot_chemical(
             SpriteBundle {
                 texture: asset_server.load("bottle.png"),
                 sprite: Sprite {
-                    custom_size: Some(Vec2::new(CHEMICAL_PROJECTILE_SIZE, CHEMICAL_PROJECTILE_SIZE)),
+                    custom_size: Some(Vec2::new(
+                        CHEMICAL_PROJECTILE_SIZE,
+                        CHEMICAL_PROJECTILE_SIZE,
+                    )),
                     flip_x: !player.facing_right,
                     ..default()
                 },

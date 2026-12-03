@@ -16,3 +16,23 @@ opt-level = 1
 
 [profile.release]
 opt-level = 3
+
+# Single source of truth for lint policy: `cargo clippy` behaves the same by hand,
+# in git hooks, in the agent Stop hook, and in CI. Ref: docs/features/quality-gates.md.
+[lints.rust]
+# Deny tier: a game of this size has no reason for `unsafe`; needing it is a team decision.
+unsafe_code = "forbid"
+# Warn tier (ratchet): not yet satisfied everywhere.
+missing_debug_implementations = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+# Deny tier: no legitimate use in committed code.
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+mem_forget = "deny"
+# Warn tier (ratchet): panic paths; tests are exempted at the crate root.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
