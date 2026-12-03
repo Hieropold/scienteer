@@ -58,7 +58,8 @@ plugins yet).
 
 | Module | Responsibility |
 |---|---|
-| `src/main.rs` | App setup: window, `PixelCameraPlugin`, startup `setup` system, system registration |
+| `src/main.rs` | App setup: window, startup `setup` system, system registration (`gameplay_systems`) |
+| `src/camera.rs` | Pixel-perfect camera: fixed 320×240 view, integer zoom, letterbox viewport |
 | `src/constants.rs` | Window/virtual resolution, physics (gravity, jump, speeds), sprite and projectile tuning |
 | `src/movement.rs` | `Velocity` component and the generic `apply_velocity` integration system |
 | `src/player.rs` | `Player` component, spawn, input movement, gravity, chemical throwing |
@@ -78,10 +79,12 @@ Tune gameplay values in `src/constants.rs` rather than inlining magic numbers in
 
 | Crate | Purpose |
 |---|---|
-| `bevy` `0.12` | Game engine (ECS, rendering, input, assets, windowing) |
-| `bevy_pixel_camera` `0.12` | Pixel-perfect camera / integer scaling of the virtual resolution |
+| `bevy` `0.20` | Game engine (ECS, rendering, input, assets, windowing) |
 
-`bevy_pixel_camera` versions are tied to Bevy versions — upgrade both together.
+Bevy runs with a minimal, explicit feature list in `Cargo.toml` (2D sprites, PNG, keyboard,
+desktop window). Add a feature only when the game starts to use it (for example `bevy_text`,
+`bevy_audio`). The pixel-perfect camera is in-house (`src/camera.rs`), so Bevy upgrades have
+no third-party plugin to wait for. Ref: `docs/features/bevy-upgrade.md`.
 
 ---
 

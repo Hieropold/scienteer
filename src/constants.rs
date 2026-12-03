@@ -1,9 +1,14 @@
-pub const WINDOW_WIDTH: f32 = 800.0;
-pub const WINDOW_HEIGHT: f32 = 600.0;
-/// Width of the pixel-perfect camera target.
+/// Initial window size in logical pixels; the camera letterboxes the view to fit.
+pub const WINDOW_WIDTH: u32 = 800;
+pub const WINDOW_HEIGHT: u32 = 600;
+/// Width of the visible world area (the "virtual screen"). The camera shows exactly this
+/// many world units and scales them by a whole-number zoom. Ref: docs/features/bevy-upgrade.md.
 pub const VIRTUAL_WIDTH: i32 = 320;
-/// Height of the pixel-perfect camera target.
+/// Height of the visible world area. See [`VIRTUAL_WIDTH`].
 pub const VIRTUAL_HEIGHT: i32 = 240;
+/// Distance from the camera center (x = 0) to the left or right edge of the view.
+/// Gameplay bounds use it so entities stay in or leave the visible area.
+pub const VIEW_HALF_WIDTH: f32 = VIRTUAL_WIDTH as f32 / 2.0;
 /// Y coordinate that represents the ground level.
 pub const GROUND_LEVEL: f32 = -90.0;
 pub const PLAYER_SPEED: f32 = 100.0;

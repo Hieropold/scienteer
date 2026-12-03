@@ -15,7 +15,7 @@ A tiny experiment with the Bevy game engine. The goal is to create a simple retr
 
 Following dependencies are required to build the project on Ubuntu:
 ```bash
-sudo apt install libasound2-dev libudev-dev pkg-config
+sudo apt install pkg-config libwayland-dev libxkbcommon-dev
 ```
 
 Ensure you have Rust installed and then run:

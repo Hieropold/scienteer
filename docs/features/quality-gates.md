@@ -53,6 +53,8 @@ cargo install cargo-llvm-cov cargo-audit   # optional; pre-push falls back to ca
   one. `Camera2dBundle` uses `Tonemapping::None` in Bevy 0.12, so the LUTs were never used
   and rendering does not change. If a camera ever uses a LUT-based tonemapper, upgrade Bevy;
   do not add the feature back.
-- These unmaintained-crate warnings remain: `instant`, `paste`, `ttf-parser`. All are
-  transitive Bevy 0.12 dependencies with no fixed release. The warnings do not fail
-  `cargo audit`. A Bevy upgrade is the way to remove them.
+- The first audit left unmaintained-crate warnings for `instant`, `paste` and `ttf-parser`.
+  The Bevy 0.20 upgrade (docs/features/bevy-upgrade.md) removed `instant`, `paste` and
+  `ruzstd`. One warning remains: `ttf-parser` (RUSTSEC-2026-0192), with no fixed release.
+  It now comes from winit's Wayland window decorations (`sctk-adwaita`), not from Bevy text.
+  It does not fail `cargo audit`.

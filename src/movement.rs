@@ -10,7 +10,7 @@ pub struct Velocity {
 
 pub fn apply_velocity(mut query: Query<(&Velocity, &mut Transform)>, time: Res<Time>) {
     for (velocity, mut transform) in query.iter_mut() {
-        let delta = time.delta_seconds();
+        let delta = time.delta_secs();
         transform.translation.x += velocity.speed.x * delta;
         transform.translation.y += velocity.speed.y * delta;
         transform.translation.y = transform.translation.y.max(GROUND_LEVEL);

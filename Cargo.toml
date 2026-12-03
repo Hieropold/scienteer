@@ -4,34 +4,27 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-# Bevy's defaults minus `tonemapping_luts`: that feature is the only thing that pulls in
-# `ruzstd` 0.4 (RUSTSEC-2026-0344), and the 2D camera uses `Tonemapping::None`, so the
-# LUTs are never used. Ref: docs/features/quality-gates.md.
-bevy = { version = "0.12", default-features = false, features = [
-    "animation",
+# Minimal feature set: the game uses only sprites, PNG assets, keyboard input and a
+# desktop window. Leaving out 3D, audio, UI, text, gamepad and web/Android support keeps
+# builds fast and the supply-chain surface small. `tonemapping_luts` stays off: it pulled
+# in `ruzstd` (RUSTSEC-2026-0344) and the 2D camera does not use LUT tonemapping.
+# Ref: docs/features/bevy-upgrade.md.
+bevy = { version = "0.20.1", default-features = false, features = [
+    "std",
+    "async_executor",
+    "multi_threaded",
     "bevy_asset",
-    "bevy_audio",
-    "bevy_gilrs",
-    "bevy_scene",
+    "bevy_log",
     "bevy_winit",
-    "bevy_core_pipeline",
-    "bevy_pbr",
-    "bevy_gltf",
-    "bevy_render",
-    "bevy_sprite",
-    "bevy_text",
-    "bevy_ui",
-    "multi-threaded",
-    "png",
-    "hdr",
-    "vorbis",
     "x11",
-    "bevy_gizmos",
-    "android_shared_stdcxx",
-    "default_font",
-    "webgl2",
+    "wayland",
+    "keyboard",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "png",
 ] }
-bevy_pixel_camera = "0.12"  # For pixel-perfect rendering
 
 # Enable optimizations for dependencies
 [profile.dev.package."*"]
