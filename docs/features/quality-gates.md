@@ -42,3 +42,17 @@ Stop hook, and in CI. Set up with the `audit-lint-gates` skill.
 git config core.hooksPath .githooks
 cargo install cargo-llvm-cov cargo-audit   # optional; pre-push falls back to cargo test
 ```
+
+## Supply-chain fixes (first audit)
+
+- `cargo update` moved `bytes` to 1.12.2 (RUSTSEC-2026-0007), `tracing-subscriber` to
+  0.3.20 (RUSTSEC-2025-0055), `event-listener` to 5.4.2 (RUSTSEC-2026-0221, unsound), and
+  `pin-project-lite` to 0.2.19 (the old version was yanked). Only `Cargo.lock` changed.
+- `ruzstd` 0.4 (RUSTSEC-2026-0344) came only from Bevy's default `tonemapping_luts`
+  feature. Bevy's default features are now listed explicitly in `Cargo.toml`, without that
+  one. `Camera2dBundle` uses `Tonemapping::None` in Bevy 0.12, so the LUTs were never used
+  and rendering does not change. If a camera ever uses a LUT-based tonemapper, upgrade Bevy;
+  do not add the feature back.
+- These unmaintained-crate warnings remain: `instant`, `paste`, `ttf-parser`. All are
+  transitive Bevy 0.12 dependencies with no fixed release. The warnings do not fail
+  `cargo audit`. A Bevy upgrade is the way to remove them.

@@ -4,7 +4,33 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-bevy = "0.12"  # Latest stable version
+# Bevy's defaults minus `tonemapping_luts`: that feature is the only thing that pulls in
+# `ruzstd` 0.4 (RUSTSEC-2026-0344), and the 2D camera uses `Tonemapping::None`, so the
+# LUTs are never used. Ref: docs/features/quality-gates.md.
+bevy = { version = "0.12", default-features = false, features = [
+    "animation",
+    "bevy_asset",
+    "bevy_audio",
+    "bevy_gilrs",
+    "bevy_scene",
+    "bevy_winit",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_gltf",
+    "bevy_render",
+    "bevy_sprite",
+    "bevy_text",
+    "bevy_ui",
+    "multi-threaded",
+    "png",
+    "hdr",
+    "vorbis",
+    "x11",
+    "bevy_gizmos",
+    "android_shared_stdcxx",
+    "default_font",
+    "webgl2",
+] }
 bevy_pixel_camera = "0.12"  # For pixel-perfect rendering
 
 # Enable optimizations for dependencies
